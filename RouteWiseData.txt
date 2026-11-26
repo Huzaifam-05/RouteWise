@@ -1,0 +1,67 @@
+CUSTOMERS
+C 740 "Muhammad Muneeb " "03192090129" "Sargodha"
+C 683 "Muhammad Uzair " "03031234567" "Gulistan Colony"
+C 686 "Ammar Mehmood" "03021234567" "Sitara Sapna"
+C 595 "Hamza Kaleem" "03011234567" "Eden Garden"
+C 798 "Muhammad Huzaifa" "03001234567" "Ismail Valley"
+END_CUSTOMERS
+
+LOCATIONS
+L "Warehouse"
+L "City Center"
+L "University"
+L "Hospital"
+L "Airport"
+L "Railway Station"
+L "Industrial Area"
+L "Resdential Area"
+END_LOCATIONS
+
+ROADS
+R "Warehouse" "City Center" 5
+R "Warehouse" "Industrial Area" 7
+R "City Center" "University" 4
+R "City Center" "Hospital" 3
+R "City Center" "Railway Station" 6
+R "University" "Resdential Area" 5
+R "Hospital" "Airport" 8
+R "Airport" "Railway Station" 4
+R "Airport" "Industrial Area" 9
+R "Railway Station" "Resdential Area" 7
+END_ROADS
+
+PARCELS
+P 5001 101 "Warehouse" "University" 2.5 4 "Registered"
+P 5002 102 "Warehouse" "Hospital" 1.2 9 "Registered"
+P 5003 103 "City Center" "Airport" 3 7 "In Transit"
+P 5004 104 "Industrial Area" "Resdential Area" 4.1 3 "Registered"
+P 5005 101 "Railway Station" "Hospital" 0.8 6 "Delivered"
+P 5006 102 "University" "City Center" 1.7 5 "Delivered"
+P 6001 798 "University" "Hospital" 90 10 "In Transit"
+END_PARCELS
+
+NORMAL_QUEUE
+END_NORMAL_QUEUE
+
+URGENT_QUEUE
+END_URGENT_QUEUE
+
+HISTORY
+H 5001 "Registered"
+H 5001 "Queued"
+H 5002 "Registered"
+H 5002 "Urgent Queued"
+H 5003 "Registered"
+H 5003 "Urgent Queued"
+H 5004 "Registered"
+H 5005 "Registered"
+H 5005 "In Transit"
+H 5006 "Delivered"
+H 6001 "Registered"
+H 6001 "Urgent Queued"
+H 6001 "In Transit"
+H 5002 "In Transit"
+H 5005 "Delivered"
+H 5003 "In Transit"
+H 5001 "In Transit"
+END_HISTORY

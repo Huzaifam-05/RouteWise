@@ -1,6 +1,7 @@
 #include <iostream>
 #include <fstream>
 #include <iomanip>
+#include <cstdlib>
 #include <string>
 #include <windows.h>
 
@@ -309,6 +310,28 @@ public:
         SetConsoleTextAttribute(GetStdHandle(STD_OUTPUT_HANDLE), c);
     }
 
+    // Reads a number, asking again until the input is valid
+    template <typename T>
+    void readNumber(T& value)
+    {
+        while (!(cin >> value))
+        {
+            if (cin.eof())
+            {
+                cout << "\n\t\t\t\t\t\tInput closed. Exiting.\n";
+                saveData();
+                exit(0);
+            }
+
+            cin.clear();
+            cin.ignore(1000, '\n');
+
+            color(12);
+            cout << "\t\t\t\t\t\tInvalid input! Enter a number: ";
+            color(7);
+        }
+    }
+
     void run()
     {
         bool running = true;
@@ -318,19 +341,9 @@ public:
             showMenu();
 
             int section;
-            cin >> section;
+            readNumber(section);
             cout << endl;
             cout << endl;
-            while (cin.fail())
-            {
-                cin.clear();
-                cin.ignore(1000, '\n');
-
-                color(12);
-                cout << "\t\t\t\t\t\t\tInvalid input! Enter a number: ";
-                color(7);
-                cin >> section;
-            }
 
             cin.ignore(1000, '\n');
 
@@ -360,19 +373,8 @@ public:
                 showSectionMenu(section);
 
                 int choice;
-                cin >> choice;
+                readNumber(choice);
                 cout << endl;
-
-                while (cin.fail())
-                {
-                    cin.clear();
-                    cin.ignore(1000, '\n');
-
-                    color(12);
-                    cout << "\t\t\t\t\t\tInvalid input! Enter a number: ";
-                    color(7);
-                    cin >> choice;
-                }
 
                 cin.ignore(1000, '\n');
 
@@ -631,7 +633,7 @@ public:
         int id;
 
         cout << "\n\t\t\t\t\t\tCustomer ID (0 = automatic): ";
-        cin >> id;
+        readNumber(id);
 
         if (id < 0)
         {
@@ -678,7 +680,7 @@ public:
 
         int customerID;
         cout << "\n\t\t\t\t\t\tCustomer ID: ";
-        cin >> customerID;
+        readNumber(customerID);
         if (!customers.exists(customerID))
         {
             cout << "\t\t\t\t\t\tCustomer not found.\n";
@@ -698,9 +700,9 @@ public:
 
         int priority;
         cout << "\t\t\t\t\t\tWeight (kg): ";
-        cin >> weight;
+        readNumber(weight);
         cout << "\t\t\t\t\t\tPriority (1-10): ";
-        cin >> priority;
+        readNumber(priority);
         if (weight <= 0 || priority < 1 || priority > 10)
         {
             cout << "\t\t\t\t\t\tWeight must be positive and priority 1-10.\n";
@@ -730,7 +732,7 @@ public:
     {
         int id;
         cout << "\n\t\t\t\t\t\tTracking ID: ";
-        cin >> id;
+        readNumber(id);
         Parcel* p = parcels.search(id);
         if (!p)
         {
@@ -774,7 +776,7 @@ public:
 
         int id;
         cout << "\n\t\t\t\t\t\tParcel tracking ID: ";
-        cin >> id;
+        readNumber(id);
         Parcel* p = parcels.search(id);
         if (!p)
         {
@@ -907,7 +909,7 @@ public:
     {
         int id;
         cout << "\n\t\t\t\t\t\tTracking ID: ";
-        cin >> id;
+        readNumber(id);
 
         Parcel* p = parcels.search(id);
 
@@ -1237,7 +1239,7 @@ public:
         }
 
         cout << "\t\t\t\t\t\tDistance / cost (positive integer): ";
-        cin >> distance;
+        readNumber(distance);
 
         if (distance <= 0)
         {

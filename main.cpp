@@ -1081,7 +1081,7 @@ public:
     {
         if (parcels.isEmpty())
         {
-            cout << "\n\t\t\t\t/t/tNo parcel records.\n";
+            cout << "\n\t\t\t\t\t\tNo parcel records.\n";
             return;
         }
         for (int i = 0; i < parcels.getCapacity(); i++)

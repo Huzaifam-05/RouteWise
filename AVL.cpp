@@ -52,8 +52,8 @@ AVLNode* AVL::rotateRight(AVLNode* y)
     x->right = y;
     y->left = temp;
 
-    y->nodeHeight = 1 + max(getHeight(y->left), getHeight(y->right));
-    x->nodeHeight = 1 + max(getHeight(x->left), getHeight(x->right));
+    y->nodeHeight = 1 + MAX(getHeight(y->left), getHeight(y->right));
+    x->nodeHeight = 1 + MAX(getHeight(x->left), getHeight(x->right));
 
     return x;
 }
@@ -66,8 +66,8 @@ AVLNode* AVL::rotateLeft(AVLNode* x)
     y->left = x;
     x->right = temp;
 
-    x->nodeHeight = 1 + max(getHeight(x->left), getHeight(x->right));
-    y->nodeHeight = 1 + max(getHeight(y->left), getHeight(y->right));
+    x->nodeHeight = 1 + MAX(getHeight(x->left), getHeight(x->right));
+    y->nodeHeight = 1 + MAX(getHeight(y->left), getHeight(y->right));
 
     return y;
 }
@@ -92,7 +92,7 @@ AVLNode* AVL::insert(AVLNode* node, int trackingID)
         return node;
     }
 
-    node->nodeHeight = 1 + max(getHeight(node->left), getHeight(node->right));
+    node->nodeHeight = 1 + MAX(getHeight(node->left), getHeight(node->right));
 
     int balance = getBalance(node);
 

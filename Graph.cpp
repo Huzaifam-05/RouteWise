@@ -304,10 +304,12 @@ void Graph::DFS(string source)
 
     bool* visited = new bool[vertexCount];
     int* stack = new int[vertexCount];
+    Node** nextEdge = new Node*[vertexCount];
 
     for (int i = 0; i < vertexCount; i++)
     {
         visited[i] = false;
+        nextEdge[i] = vertices[i].head;
     }
 
     int top = -1;
@@ -315,32 +317,33 @@ void Graph::DFS(string source)
     stack[++top] = start;
     visited[start] = true;
 
-    cout << "\n\nDFS Traversal: ";
+    cout << "\n\nDFS Traversal: " << vertices[start].name << " -> ";
 
     while (top != -1)
     {
-        int current = stack[top--];
+        int current = stack[top];
+        Node* edge = nextEdge[current];
 
-        cout << vertices[current].name << " -> ";
-
-        Node* temp = vertices[current].head;
-
-        while (temp != nullptr)
+        if (edge == nullptr)
         {
-            int nextVertex = temp->destination;
+            // All neighbours explored, so backtrack
+            top--;
+            continue;
+        }
 
-            if (!visited[nextVertex])
-            {
-                visited[nextVertex] = true;
-                stack[++top] = nextVertex;
-            }
+        nextEdge[current] = edge->next;
 
-            temp = temp->next;
+        if (!visited[edge->destination])
+        {
+            visited[edge->destination] = true;
+            stack[++top] = edge->destination;
+            cout << vertices[edge->destination].name << " -> ";
         }
     }
 
     cout << " END"<<endl;
 
+    delete[] nextEdge;
     delete[] stack;
     delete[] visited;
 }
